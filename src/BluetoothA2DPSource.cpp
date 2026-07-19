@@ -1128,8 +1128,8 @@ void BluetoothA2DPSource::av_hdl_avrc_tg_evt(uint16_t event, void *p_param) {
         esp_avrc_psth_bit_mask_t psth_set = {0};
         esp_avrc_tg_get_psth_cmd_filter(ESP_AVRC_PSTH_FILTER_ALLOWED_CMD,
                                         &psth_set);
-        if (!esp_avrc_tg_set_psth_cmd_filter(ESP_AVRC_PSTH_FILTER_SUPPORTED_CMD,
-                                             &psth_set) != ESP_OK) {
+        if (esp_avrc_tg_set_psth_cmd_filter(ESP_AVRC_PSTH_FILTER_SUPPORTED_CMD,
+                                            &psth_set) != ESP_OK) {
           ESP_LOGE(BT_AV_TAG, "esp_avrc_tg_set_psth_cmd_filter");
         }
         ESP_LOGI(BT_AV_TAG, "Set passthru capabilities: 0x%0x", psth_set);
